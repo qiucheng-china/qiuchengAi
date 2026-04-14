@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人主页 - 作品与AI对话</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="top-nav">
+    <nav class="nav-inner">
+      <a href="#home">首页</a>
+      <a href="#works">作品</a>
+      <a href="#chat">对话</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section id="home" class="section hero-section">
+      <div class="hero-decoration hero-decoration-a"></div>
+      <div class="hero-decoration hero-decoration-b"></div>
+      <div class="hero-content">
+        <div class="hero-left">
+          <img
+            src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?auto=format&fit=crop&w=600&q=80"
+            alt="个人形象照"
+            class="avatar"
+          />
+          <h1>Alex Chen</h1>
+          <p class="tagline">AI Product Designer · Frontend Engineer</p>
+        </div>
+        <div class="hero-right">
+          <p>你好，我专注于将人工智能能力转化为自然、易用的产品体验。</p>
+          <p>擅长前端工程、交互设计与 Prompt UX 联合设计，追求可落地的创意。</p>
+          <p>目前正在探索多模态交互、智能工作流与轻量化产品架构。</p>
+          <p>欢迎交流产品合作、技术实现与设计思考。</p>
+        </div>
+      </div>
+      <div class="social-links">
+        <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="mailto:alex@example.com">邮箱</a>
+      </div>
+    </section>
+
+    <section id="works" class="section works-section">
+      <div class="section-title">
+        <h2>作品展示</h2>
+        <p>支持点击、拖拽、键盘方向键与自动播放控制</p>
+      </div>
+
+      <div class="carousel">
+        <button class="carousel-arrow left" aria-label="上一张">&#10094;</button>
+        <div class="carousel-main">
+          <button class="zoom-btn" id="zoomBtn" aria-label="放大查看">放大查看</button>
+          <img id="mainImage" src="" alt="当前作品大图" />
+          <div class="main-meta">
+            <h3 id="mainTitle"></h3>
+            <p id="mainDesc"></p>
+          </div>
+        </div>
+        <button class="carousel-arrow right" aria-label="下一张">&#10095;</button>
+      </div>
+
+      <div class="carousel-controls">
+        <button id="toggleAutoplay" class="play-toggle" aria-label="暂停自动播放">暂停</button>
+        <div id="dots" class="dots"></div>
+      </div>
+
+      <div id="thumbs" class="thumbs" aria-label="作品缩略图导航"></div>
+    </section>
+
+    <section id="chat" class="section chat-section">
+      <div class="chat-layout">
+        <aside class="chat-sidebar">
+          <div class="ai-profile">
+            <div class="ai-avatar">AI</div>
+            <div>
+              <h3>助手状态</h3>
+              <p id="modelStatus">模型：GPT-Style · Ready</p>
+            </div>
+          </div>
+
+          <details open class="history-panel">
+            <summary>对话历史</summary>
+            <ul id="historyList">
+              <li>欢迎对话</li>
+            </ul>
+          </details>
+
+          <div class="sidebar-actions">
+            <button id="clearChat">清空对话</button>
+            <button id="settingsBtn">设置参数</button>
+          </div>
+        </aside>
+
+        <div class="chat-main">
+          <div class="chat-header">
+            <h2>AI 对话区</h2>
+            <p>支持 Markdown 渲染、代码块样式与状态指示</p>
+          </div>
+
+          <div id="chatMessages" class="chat-messages">
+            <article class="msg ai">
+              <div class="bubble">
+                你好！可以让我帮你优化作品介绍、写代码示例，或生成交互文案。
+              </div>
+            </article>
+          </div>
+
+          <div class="typing-indicator" id="typingIndicator">状态：完成</div>
+
+          <div class="chat-input-row">
+            <textarea id="chatInput" rows="3" placeholder="输入你的问题... (Ctrl+Enter 发送)"></textarea>
+            <button id="sendBtn">发送</button>
+          </div>
+          <div class="chat-tools">
+            <button title="上传文件">📎</button>
+            <button title="表情">😊</button>
+            <button id="regenBtn" title="重新生成">🔁</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" aria-label="关闭">×</button>
+    <img id="lightboxImage" src="" alt="作品放大图" />
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
